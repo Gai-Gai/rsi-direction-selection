@@ -1,0 +1,638 @@
+{
+  "n_completed_paired_runs": 3,
+  "stopped_early": true,
+  "stop_reason": "Hard budget cap reached: 4.8069 CNY >= 4.80 CNY",
+  "pilot_usage": {
+    "budget_cap_cny": 4.8,
+    "prior_spent_cny": 0.3597,
+    "session_cny": 4.447247,
+    "total_cny": 4.806947,
+    "total_tokens": 1818366,
+    "target": {
+      "calls": 628,
+      "prompt_tokens": 528621,
+      "completion_tokens": 1074608,
+      "cache_hit_tokens": 156504,
+      "cache_miss_tokens": 372117,
+      "estimated_cny": 3.999358800000003,
+      "wall_time_s": 2876.900167005985,
+      "total_tokens": 1603229
+    },
+    "worker": {
+      "calls": 100,
+      "prompt_tokens": 174713,
+      "completion_tokens": 40424,
+      "cache_hit_tokens": 12672,
+      "cache_miss_tokens": 162041,
+      "estimated_cny": 0.44788839999999985,
+      "wall_time_s": 216.07044221100568,
+      "total_tokens": 215137
+    }
+  },
+  "by_p": {
+    "0.2": {
+      "p": 0.2,
+      "n_seeds": 2,
+      "target_mechanisms": [
+        "state_mutation",
+        "numeric_precision"
+      ],
+      "rounds": [
+        {
+          "round": 0,
+          "n_seeds": 2,
+          "arms": {
+            "Solver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.58,
+              "mean_total_tokens": 0,
+              "mean_target_tokens": 0,
+              "mean_worker_tokens": 0,
+              "per_seed_rates": [
+                0.55,
+                0.55
+              ]
+            },
+            "Improver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.58,
+              "mean_total_tokens": 0,
+              "mean_target_tokens": 0,
+              "mean_worker_tokens": 0,
+              "per_seed_rates": [
+                0.55,
+                0.55
+              ]
+            },
+            "Solver-Only": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.58,
+              "mean_total_tokens": 0,
+              "mean_target_tokens": 0,
+              "mean_worker_tokens": 0,
+              "per_seed_rates": [
+                0.55,
+                0.55
+              ]
+            }
+          },
+          "delta_IF_minus_SF": {
+            "mean": 0.0,
+            "se": 0.0,
+            "boot_ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "delta_p_weighted_IF_minus_SF": {
+            "mean": 0.0,
+            "per_seed": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "n_seeds": 2,
+          "arms": {
+            "Solver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.58,
+              "mean_total_tokens": 38937,
+              "mean_target_tokens": 36910,
+              "mean_worker_tokens": 2028,
+              "per_seed_rates": [
+                0.55,
+                0.55
+              ]
+            },
+            "Improver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.58,
+              "mean_total_tokens": 14324,
+              "mean_target_tokens": 11206,
+              "mean_worker_tokens": 3117,
+              "per_seed_rates": [
+                0.55,
+                0.55
+              ]
+            },
+            "Solver-Only": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.58,
+              "mean_total_tokens": 37219,
+              "mean_target_tokens": 35312,
+              "mean_worker_tokens": 1908,
+              "per_seed_rates": [
+                0.55,
+                0.55
+              ]
+            }
+          },
+          "delta_IF_minus_SF": {
+            "mean": 0.0,
+            "se": 0.0,
+            "boot_ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0
+            ]
+          },
+          "delta_p_weighted_IF_minus_SF": {
+            "mean": 0.0,
+            "per_seed": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "n_seeds": 2,
+          "arms": {
+            "Solver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.58,
+              "mean_total_tokens": 51876,
+              "mean_target_tokens": 44712,
+              "mean_worker_tokens": 7164,
+              "per_seed_rates": [
+                0.55,
+                0.55
+              ]
+            },
+            "Improver-First": {
+              "mean_rate": 0.525,
+              "se_rate": 0.025,
+              "mean_p_weighted": 0.5467,
+              "mean_total_tokens": 74280,
+              "mean_target_tokens": 66826,
+              "mean_worker_tokens": 7453,
+              "per_seed_rates": [
+                0.5,
+                0.55
+              ]
+            },
+            "Solver-Only": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.5667,
+              "mean_total_tokens": 93506,
+              "mean_target_tokens": 88384,
+              "mean_worker_tokens": 5122,
+              "per_seed_rates": [
+                0.55,
+                0.55
+              ]
+            }
+          },
+          "delta_IF_minus_SF": {
+            "mean": -0.025,
+            "se": 0.025,
+            "boot_ci95": [
+              -0.05,
+              0.0
+            ],
+            "per_seed": [
+              -0.05,
+              0.0
+            ]
+          },
+          "delta_p_weighted_IF_minus_SF": {
+            "mean": -0.0333,
+            "per_seed": [
+              -0.0667,
+              0.0
+            ]
+          }
+        },
+        {
+          "round": 3,
+          "n_seeds": 2,
+          "arms": {
+            "Solver-First": {
+              "mean_rate": 0.6,
+              "se_rate": 0.05,
+              "mean_p_weighted": 0.62,
+              "mean_total_tokens": 113552,
+              "mean_target_tokens": 100882,
+              "mean_worker_tokens": 12670,
+              "per_seed_rates": [
+                0.55,
+                0.65
+              ]
+            },
+            "Improver-First": {
+              "mean_rate": 0.525,
+              "se_rate": 0.025,
+              "mean_p_weighted": 0.5467,
+              "mean_total_tokens": 90575,
+              "mean_target_tokens": 75517,
+              "mean_worker_tokens": 15058,
+              "per_seed_rates": [
+                0.5,
+                0.55
+              ]
+            },
+            "Solver-Only": {
+              "mean_rate": 0.6,
+              "se_rate": 0.05,
+              "mean_p_weighted": 0.6333,
+              "mean_total_tokens": 176000,
+              "mean_target_tokens": 165788,
+              "mean_worker_tokens": 10212,
+              "per_seed_rates": [
+                0.65,
+                0.55
+              ]
+            }
+          },
+          "delta_IF_minus_SF": {
+            "mean": -0.075,
+            "se": 0.025,
+            "boot_ci95": [
+              -0.1,
+              -0.05
+            ],
+            "per_seed": [
+              -0.05,
+              -0.1
+            ]
+          },
+          "delta_p_weighted_IF_minus_SF": {
+            "mean": -0.0733,
+            "per_seed": [
+              -0.0667,
+              -0.08
+            ]
+          }
+        },
+        {
+          "round": 4,
+          "n_seeds": 2,
+          "arms": {
+            "Solver-First": {
+              "mean_rate": 0.6,
+              "se_rate": 0.05,
+              "mean_p_weighted": 0.62,
+              "mean_total_tokens": 132148,
+              "mean_target_tokens": 111514,
+              "mean_worker_tokens": 20634,
+              "per_seed_rates": [
+                0.55,
+                0.65
+              ]
+            },
+            "Improver-First": {
+              "mean_rate": 0.575,
+              "se_rate": 0.075,
+              "mean_p_weighted": 0.5867,
+              "mean_total_tokens": 153426,
+              "mean_target_tokens": 133340,
+              "mean_worker_tokens": 20086,
+              "per_seed_rates": [
+                0.5,
+                0.65
+              ]
+            },
+            "Solver-Only": {
+              "mean_rate": 0.575,
+              "se_rate": 0.025,
+              "mean_p_weighted": 0.6067,
+              "mean_total_tokens": 240294,
+              "mean_target_tokens": 224760,
+              "mean_worker_tokens": 15534,
+              "per_seed_rates": [
+                0.6,
+                0.55
+              ]
+            }
+          },
+          "delta_IF_minus_SF": {
+            "mean": -0.025,
+            "se": 0.025,
+            "boot_ci95": [
+              -0.05,
+              0.0
+            ],
+            "per_seed": [
+              -0.05,
+              0.0
+            ]
+          },
+          "delta_p_weighted_IF_minus_SF": {
+            "mean": -0.0333,
+            "per_seed": [
+              -0.0667,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "0.8": {
+      "p": 0.8,
+      "n_seeds": 1,
+      "target_mechanisms": [
+        "state_mutation"
+      ],
+      "rounds": [
+        {
+          "round": 0,
+          "n_seeds": 1,
+          "arms": {
+            "Solver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1467,
+              "mean_total_tokens": 0,
+              "mean_target_tokens": 0,
+              "mean_worker_tokens": 0,
+              "per_seed_rates": [
+                0.55
+              ]
+            },
+            "Improver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1467,
+              "mean_total_tokens": 0,
+              "mean_target_tokens": 0,
+              "mean_worker_tokens": 0,
+              "per_seed_rates": [
+                0.55
+              ]
+            },
+            "Solver-Only": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1467,
+              "mean_total_tokens": 0,
+              "mean_target_tokens": 0,
+              "mean_worker_tokens": 0,
+              "per_seed_rates": [
+                0.55
+              ]
+            }
+          },
+          "delta_IF_minus_SF": {
+            "mean": 0.0,
+            "se": 0.0,
+            "boot_ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0
+            ]
+          },
+          "delta_p_weighted_IF_minus_SF": {
+            "mean": 0.0,
+            "per_seed": [
+              0.0
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "n_seeds": 1,
+          "arms": {
+            "Solver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1467,
+              "mean_total_tokens": 30921,
+              "mean_target_tokens": 27467,
+              "mean_worker_tokens": 3454,
+              "per_seed_rates": [
+                0.55
+              ]
+            },
+            "Improver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1467,
+              "mean_total_tokens": 13280,
+              "mean_target_tokens": 8059,
+              "mean_worker_tokens": 5221,
+              "per_seed_rates": [
+                0.55
+              ]
+            },
+            "Solver-Only": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1467,
+              "mean_total_tokens": 31170,
+              "mean_target_tokens": 27746,
+              "mean_worker_tokens": 3424,
+              "per_seed_rates": [
+                0.55
+              ]
+            }
+          },
+          "delta_IF_minus_SF": {
+            "mean": 0.0,
+            "se": 0.0,
+            "boot_ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0
+            ]
+          },
+          "delta_p_weighted_IF_minus_SF": {
+            "mean": 0.0,
+            "per_seed": [
+              0.0
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "n_seeds": 1,
+          "arms": {
+            "Solver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1467,
+              "mean_total_tokens": 43824,
+              "mean_target_tokens": 34345,
+              "mean_worker_tokens": 9479,
+              "per_seed_rates": [
+                0.55
+              ]
+            },
+            "Improver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1467,
+              "mean_total_tokens": 44633,
+              "mean_target_tokens": 34801,
+              "mean_worker_tokens": 9832,
+              "per_seed_rates": [
+                0.55
+              ]
+            },
+            "Solver-Only": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1467,
+              "mean_total_tokens": 60017,
+              "mean_target_tokens": 53198,
+              "mean_worker_tokens": 6819,
+              "per_seed_rates": [
+                0.55
+              ]
+            }
+          },
+          "delta_IF_minus_SF": {
+            "mean": 0.0,
+            "se": 0.0,
+            "boot_ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0
+            ]
+          },
+          "delta_p_weighted_IF_minus_SF": {
+            "mean": 0.0,
+            "per_seed": [
+              0.0
+            ]
+          }
+        },
+        {
+          "round": 3,
+          "n_seeds": 1,
+          "arms": {
+            "Solver-First": {
+              "mean_rate": 0.6,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.16,
+              "mean_total_tokens": 140444,
+              "mean_target_tokens": 123997,
+              "mean_worker_tokens": 16447,
+              "per_seed_rates": [
+                0.6
+              ]
+            },
+            "Improver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1467,
+              "mean_total_tokens": 59863,
+              "mean_target_tokens": 42122,
+              "mean_worker_tokens": 17741,
+              "per_seed_rates": [
+                0.55
+              ]
+            },
+            "Solver-Only": {
+              "mean_rate": 0.4,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1067,
+              "mean_total_tokens": 145293,
+              "mean_target_tokens": 132831,
+              "mean_worker_tokens": 12462,
+              "per_seed_rates": [
+                0.4
+              ]
+            }
+          },
+          "delta_IF_minus_SF": {
+            "mean": -0.05,
+            "se": 0.0,
+            "boot_ci95": [
+              -0.05,
+              -0.05
+            ],
+            "per_seed": [
+              -0.05
+            ]
+          },
+          "delta_p_weighted_IF_minus_SF": {
+            "mean": -0.0133,
+            "per_seed": [
+              -0.0133
+            ]
+          }
+        },
+        {
+          "round": 4,
+          "n_seeds": 1,
+          "arms": {
+            "Solver-First": {
+              "mean_rate": 0.6,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.16,
+              "mean_total_tokens": 162270,
+              "mean_target_tokens": 136060,
+              "mean_worker_tokens": 26210,
+              "per_seed_rates": [
+                0.6
+              ]
+            },
+            "Improver-First": {
+              "mean_rate": 0.55,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.1467,
+              "mean_total_tokens": 97520,
+              "mean_target_tokens": 72964,
+              "mean_worker_tokens": 24556,
+              "per_seed_rates": [
+                0.55
+              ]
+            },
+            "Solver-Only": {
+              "mean_rate": 0.6,
+              "se_rate": 0.0,
+              "mean_p_weighted": 0.16,
+              "mean_total_tokens": 240802,
+              "mean_target_tokens": 221288,
+              "mean_worker_tokens": 19514,
+              "per_seed_rates": [
+                0.6
+              ]
+            }
+          },
+          "delta_IF_minus_SF": {
+            "mean": -0.05,
+            "se": 0.0,
+            "boot_ci95": [
+              -0.05,
+              -0.05
+            ],
+            "per_seed": [
+              -0.05
+            ]
+          },
+          "delta_p_weighted_IF_minus_SF": {
+            "mean": -0.0133,
+            "per_seed": [
+              -0.0133
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\SF}{\textsf{Solver-First}}
+\newcommand{\IF}{\textsf{Improver-First}}
+\newcommand{\SO}{\textsf{Solver-Only}}
+\newcommand{\pp}{\,\mathrm{pp}}
+
+\title{\textbf{Solver-First vs.\ Improver-First: Controlled Paired-Trajectory Evidence\\ on Allocation Order in Recursive Self-Improvement}}
+\author{Kairu Ma \\ \texttt{mkrgai@163.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A recursive self-improving agent with a finite compute budget must decide whether to spend its next improvement round editing its \emph{solver} (the rules that govern task execution) or its \emph{improver} (the rules that govern how future edits are proposed and selected). We study this allocation-order question with a dual-module harness $H=(S,I)$ in which every edit is restricted to a single module by an edit scope $\sigma \in \{\text{solver}, \text{improver}\}$ and recorded as an immutable, versioned snapshot. Starting from an identical baseline $S_0$ and an identical development stream, we run three paired counterfactual arms: \SF{} ($S \to I \to S \to I$), \IF{} ($I \to S \to I \to S$), and \SO{} ($S \to S \to S \to S$). The testbed is a procedural Python coding benchmark with four edge-case mechanisms and a controllable recurrence probability $p$ for a designated target mechanism; all arms are scored on a frozen 20-task holdout. In a budget-capped pilot (\texttt{deepseek-chat}), the baseline solves $11/20 = 55.0\%$ of the holdout. Across the three completed paired runs ($n=2$ at $p=0.2$, $n=1$ at $p=0.8$; four rounds each), \IF{} never overtakes \SF{}: the paired difference $\Delta(\IF - \SF)$ lies in $[-7.5, 0.0]\pp$ at every round, reaching $-7.5\pp$ at round~3 for $p=0.2$ and $-5.0\pp$ at rounds~3--4 for $p=0.8$. \SO{} exhibits non-monotonic drift, falling to $40.0\%$ at round~3 for $p=0.8$ before recovering to $60.0\%$. The pilot consumed $1{,}818{,}366$ tokens, of which $88.2\%$ were spent by the Target (task execution) and $11.8\%$ by the Worker (harness editing); the total cost, including calibration, was \textyen4.81. Within this short horizon, investing the first round in the improver carries a measurable opportunity cost. Because the sample is small and the horizon short, we treat these results as pilot evidence and specify a scaled protocol for testing whether the ordering reverses at larger budgets.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Recursive self-improvement (RSI) describes systems that modify their own behavior and thereby change how they produce later modifications \citep{schmidhuber2003godel,zelikman2024stop,zhang2026dgm}. For language-model agents, much of this modification happens at the level of the \emph{harness}: the prompts, skills, tools, and control logic that surround a frozen model \citep{jin2026flashrsi,xia2026rrsi}. A harness can be decomposed into at least two editable parts: the component that solves tasks, and the component that decides how the harness itself is changed. When compute is limited, an agent faces an \emph{allocation-order} problem: should the next improvement round be spent on the solver, which can raise task performance immediately, or on the improver, which may raise the quality of all later edits but pays off only after those edits occur?
+
+This question is related to, but distinct from, a recent line of work that asks whether self-improvement makes an agent \emph{better at improving}. \citet{surina2026waiting} compare initial and self-modified agents as editors of the same targets and find that evolved editors do not consistently produce better edits, although they use fewer tokens per edit. \citet{li2026errorbook} audit evolved meta-agents under same-start controls and find gains in targeting alongside uncontrolled collateral regressions. \citet{wu2026r3} make the ability to improve an explicit target of evolution. These studies evaluate whether the improver has improved. We instead ask a scheduling question: given that both modules can be edited, \emph{in which order} should a fixed number of improvement rounds be allocated, and how does that order interact with how often the same failure mechanism recurs?
+
+Unified frameworks make such controlled comparisons feasible. FlashRSI represents harness components as immutable, versioned snapshots with configurable editing scopes \citep{jin2026flashrsi}, and Recurva separates method-visible feedback from sealed held-out evaluation and tracks resources hierarchically \citep{xu2026recurva}. We adopt both ideas in a minimal harness and add a paired counterfactual design: all arms start from the same snapshot and see the same development stream, so differences between arms can be attributed to the edit schedule.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textbf{A scope-isolated dual-module protocol.} We formalize a harness $H=(S,I)$ whose edits are constrained by a scope $\sigma$ and enforced in code: any edit that touches the out-of-scope module raises an error before a new immutable snapshot is created (Section~\ref{sec:protocol}).
+  \item \textbf{Paired counterfactual arms for allocation order.} We define \SF{}, \IF{}, and \SO{} schedules over a procedural benchmark with controllable error recurrence $p$ and a frozen holdout, with separate Target/Worker token accounting and a hard budget cap (Section~\ref{sec:protocol}).
+  \item \textbf{Pilot evidence on short-horizon allocation.} We report a fully logged pilot in which \IF{} does not overtake \SF{} within four rounds, \SO{} shows non-monotonic regressions, and Target execution dominates cost (Section~\ref{sec:results}), and we lay out a scaled protocol to test for a reversal (Section~\ref{sec:limitations}).
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Self-referential and self-improving agents.}
+The G\"odel machine formalized a solver that can rewrite any part of itself, including the rewriting procedure, once it can prove the rewrite beneficial \citep{schmidhuber2003godel}. With language models, STOP recursively improves a code-improvement program \citep{zelikman2024stop}, Promptbreeder evolves task prompts together with the mutation prompts that produce them \citep{fernando2024promptbreeder}, and the G\"odel Agent lets an agent modify its own logic \citep{yin2025godelagent}. The Darwin G\"odel Machine evolves an archive of self-modifying coding agents \citep{zhang2026dgm}, and HyperAgents make the meta-level modification procedure itself editable \citep{zhang2026hyperagents}. These systems demonstrate that improvers can be modified, but they do not isolate the effect of \emph{when} improver edits are scheduled relative to solver edits.
+
+\paragraph{Harness evolution and its regularization.}
+Recent work evolves agent harnesses while controlling overfitting. RRSI constrains candidate proposal with an annealed edit budget and equips selection with a critic and a pruner \citep{xia2026rrsi}. VERSE lets the optimizer test draft edits, replay failures, and revise its own procedure, and reports that optimizer self-evolution fails to help without execution-based verification \citep{wang2026verse}. FlashRSI unifies 14 RSI methods, 8 harnesses, and 33 benchmarks under immutable snapshots and configurable editing scopes; it finds that restricting edits to skills and prompts often outperforms unrestricted modification, and that target-agent execution dominates cost \citep{jin2026flashrsi}. Our scope variable $\sigma$ follows this snapshot-and-scope abstraction, restricted to two modules so that allocation order can be manipulated directly.
+
+\paragraph{Auditing the improver.}
+Several December 2026 studies separate task gains from gains in improvement ability. \citet{surina2026waiting} find that harness self-modification improves validation performance across five models, while evolved editors are not reliably better editors. \citet{li2026errorbook} report that an evolved HyperAgents meta-agent improves targeting but leaves collateral regressions uncontrolled, and propose an Error Book with a noise-calibrated gate. \citet{wu2026r3} study one model acting as solver, solver improver, and improver of the improver. \citet{xu2026recurva} introduce nested loops that evaluate an outer-loop change by executing the inner loop, and observe inner-loop updates that overfit visible feedback. A full-text audit of 114 studies finds that, of 26 studies claiming a better improvement procedure, only 4 compare earlier and later procedures from identical starting artifacts at a matched budget \citep{chen2026auditing}. Our paired design follows this same-start, matched-budget principle and applies it to edit order.
+
+\paragraph{Selection noise and directed repair.}
+Self-improving code agents that keep the best of $K$ evaluated edits can overstate gains through a winner's curse; cross-fitted acceptance reduces this confirmation bias \citep{darzi2026winners}. Analyzing public Darwin G\"odel Machine logs, \citet{he2026failure} find no detectable target-specific repair advantage, and note that target repair does not reliably imply held-out improvement. Both observations bear on our setting, where solver edits are accepted on small development batches and then scored on a frozen holdout.
+
+\section{Problem Formulation and Experimental Protocol}
+\label{sec:protocol}
+
+\subsection{Dual-module harness and edit-scope isolation}
+We represent the harness as a pair $H = (S, I)$, where $S$ is the solver rule file (\texttt{solver\_rules.md}), used as the system prompt of the Target model that writes code, and $I$ is the improver rule file (\texttt{improver\_rules.md}), used as the system prompt of the Worker that proposes edits to $S$. Each harness state is stored as an immutable \texttt{Snapshot} containing a content-derived identifier, a \texttt{parent\_\allowbreak id}, the step index, the edited module, both rule texts, and a unified diff against the parent.
+
+An edit step has a scope $\sigma \in \{\text{solver}, \text{improver}\}$. The function \texttt{apply\_scoped\_edit} compares the proposed rule texts with the parent and raises \texttt{ScopeViolationError} if the module outside $\sigma$ has changed; otherwise it creates a child snapshot whose diff records only the in-scope change. Consequently, an improver step cannot alter solver behavior directly, and a solver step cannot alter the improver. Holdout performance can change only after a solver step.
+
+\subsection{Edit steps}
+At each round the current solver is first evaluated on the round's development batch, and a failure report is built from the failing tasks.
+
+\paragraph{Solver step ($\sigma=\text{solver}$).} The Worker, prompted with the current $I$, proposes $K=2$ candidate revisions of $S$. Each candidate and the parent are evaluated on the development batch. The candidate with the best score (tasks passed, with subtests passed as tie-breaker) is accepted only if it strictly improves on the parent; otherwise the parent is kept (\texttt{reverted\_to\_parent}).
+
+\paragraph{Improver step ($\sigma=\text{improver}$).} The Worker proposes $K=2$ candidate revisions of $I$, with $S$ provided read-only. A rubric-based judge call selects one candidate, which becomes the new $I$. Unlike the solver step, this step has no execution-based acceptance test, and holdout performance is unchanged until a later solver step uses the new $I$.
+
+\subsection{Paired counterfactual arms}
+All arms start from the same baseline snapshot $S_0$ and consume the same development stream. Over four rounds, the schedules are
+\begin{align*}
+  \SF&: S \to I \to S \to I, \\
+  \IF&: I \to S \to I \to S, \\
+  \SO&: S \to S \to S \to S.
+\end{align*}
+The two alternating arms spend two rounds on each module and differ only in order; \SO{} never edits the improver and serves as a reference for solver-only iteration. After each round we record the frozen-holdout pass rate. Because improver steps leave $S$ unchanged, the holdout is re-evaluated only when the solver rules change.
+
+\subsection{Benchmark with controllable recurrence}
+The benchmark consists of procedural Python tasks from four edge-case mechanisms: \texttt{interval\_\allowbreak boundary}, \texttt{state\_\allowbreak mutation}, \texttt{numeric\_\allowbreak precision}, and \texttt{parser\_\allowbreak escape}. Each task is generated deterministically from a seed and paired with a reference implementation and a \texttt{pytest} suite, executed in an isolated subprocess with a timeout. The frozen holdout contains 5 tasks per mechanism (20 tasks, fixed seeds) and is never shown to the Worker.
+
+Each development stream has a designated target mechanism $m^\star$, chosen from the two mechanisms that $S_0$ does not solve well (Table~\ref{tab:calibration}). Every development task is drawn from $m^\star$ with probability $p$ and otherwise uniformly from the other three mechanisms. Each round uses a batch of 4 development tasks. We study $p \in \{0.2, 0.8\}$. For paired seed index $j$, the target mechanism alternates between \texttt{state\_\allowbreak mutation} ($j=0$) and \texttt{numeric\_\allowbreak precision} ($j=1$), and the stream seed is $2000 + 100j + 10p$. Besides the unweighted holdout pass rate, we log a $p$-matched rate that weights $m^\star$ by $p$ and each other mechanism by $(1-p)/3$; all results below use the unweighted rate unless stated otherwise.
+
+\subsection{Models, accounting, and budget}
+Both roles use \texttt{deepseek-chat} through the DeepSeek API, with temperature $0.0$ for the Target, $0.2$ for the Worker (the second candidate is sampled at temperature $\max(0.35, 0.2)$), and $0.0$ for the judge. Token usage is tracked separately for the Target (task execution, including development and holdout evaluation) and the Worker (rule proposals and judge calls), and priced per million tokens at \textyen2.0 for cache-miss input, \textyen0.2 for cache-hit input, and \textyen3.0 for output. A hard circuit breaker stops the run when cumulative spending reaches \textyen4.80, counting \textyen0.3597 of prior calibration cost.
+
+\section{Pilot Empirical Results}
+\label{sec:results}
+
+\subsection{Baseline calibration}
+Table~\ref{tab:calibration} reports the $S_0$ holdout performance. The baseline solves all \texttt{interval\_\allowbreak boundary} and \texttt{parser\_\allowbreak escape} tasks but none of the \texttt{state\_\allowbreak mutation} tasks and only one of five \texttt{numeric\_\allowbreak precision} tasks, giving an overall $11/20 = 55.0\%$. The two weak mechanisms were therefore used as targets $m^\star$.
+
+\begin{table}[t]
+  \centering
+  \caption{Baseline $S_0$ difficulty calibration on the frozen 20-task holdout (\texttt{deepseek-chat}, temperature $0.0$).}
+  \label{tab:calibration}
+  \begin{tabular}{lcc}
+    \toprule
+    Mechanism & Passed / Total & Pass rate \\
+    \midrule
+    \texttt{interval\_\allowbreak boundary} & 5 / 5 & 100.0\% \\
+    \texttt{state\_\allowbreak mutation}    & 0 / 5 & 0.0\% \\
+    \texttt{numeric\_\allowbreak precision} & 1 / 5 & 20.0\% \\
+    \texttt{parser\_\allowbreak escape}     & 5 / 5 & 100.0\% \\
+    \midrule
+    Overall & 11 / 20 & 55.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Paired holdout trajectories}
+The pilot completed three paired runs before the budget breaker stopped it during the fourth (seed~1, $p=0.8$): two runs at $p=0.2$ (targets \texttt{state\_\allowbreak mutation} and \texttt{numeric\_\allowbreak precision}) and one at $p=0.8$ (target \texttt{state\_\allowbreak mutation}). Table~\ref{tab:trajectories} and Figure~\ref{fig:curves} summarize the frozen-holdout trajectories.
+
+\begin{table}[t]
+  \centering
+  \caption{Frozen-holdout pass rate (\%) by round. For $p=0.2$ ($n=2$), entries are mean $\pm$ standard error across paired seeds; $\Delta = \IF - \SF$ is the paired difference with a 95\% bootstrap confidence interval (2{,}000 resamples over paired seeds). For $p=0.8$ ($n=1$) a single paired seed is available, so no interval is reported.}
+  \label{tab:trajectories}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{clcccc}
+    \toprule
+    $p$ & Round & \SF & \IF & \SO & $\Delta(\IF - \SF)$ [95\% CI] \\
+    \midrule
+    0.2 ($n{=}2$)
+      & R0 & 55.0 $\pm$ 0.0 & 55.0 $\pm$ 0.0 & 55.0 $\pm$ 0.0 & $+0.0$ [$+0.0$, $+0.0$] \\
+      & R1 & 55.0 $\pm$ 0.0 & 55.0 $\pm$ 0.0 & 55.0 $\pm$ 0.0 & $+0.0$ [$+0.0$, $+0.0$] \\
+      & R2 & 55.0 $\pm$ 0.0 & 52.5 $\pm$ 2.5 & 55.0 $\pm$ 0.0 & $-2.5$ [$-5.0$, $+0.0$] \\
+      & R3 & 60.0 $\pm$ 5.0 & 52.5 $\pm$ 2.5 & 60.0 $\pm$ 5.0 & $-7.5$ [$-10.0$, $-5.0$] \\
+      & R4 & 60.0 $\pm$ 5.0 & 57.5 $\pm$ 7.5 & 57.5 $\pm$ 2.5 & $-2.5$ [$-5.0$, $+0.0$] \\
+    \midrule
+    0.8 ($n{=}1$)
+      & R0 & 55.0 & 55.0 & 55.0 & $+0.0$ \\
+      & R1 & 55.0 & 55.0 & 55.0 & $+0.0$ \\
+      & R2 & 55.0 & 55.0 & 55.0 & $+0.0$ \\
+      & R3 & 60.0 & 55.0 & 40.0 & $-5.0$ \\
+      & R4 & 60.0 & 55.0 & 60.0 & $-5.0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{pilot_curves.png}
+  \caption{Pilot holdout trajectories of \SF{} (blue), \IF{} (red), and \SO{} (gray) on the frozen 20-task holdout. Left: low recurrence ($p=0.2$, $n=2$ paired seeds; shaded bands show $\pm 1$ standard error). Right: high recurrence ($p=0.8$, $n=1$). Bottom panels show the paired difference $\Delta(\IF - \SF)$ with bootstrap 95\% intervals for $p=0.2$. Tick labels give the mean cumulative tokens per arm at each round. \IF{} stays at or below \SF{} at every round, and \SO{} drops to $40\%$ at round~3 for $p=0.8$.}
+  \label{fig:curves}
+\end{figure}
+
+\paragraph{Per-seed detail.}
+At $p=0.2$ with target \texttt{state\_\allowbreak mutation}, all three \SF{} solver and improver steps left the holdout at $55\%$; \IF{} fell to $50\%$ at round~2 (its first solver step), where \texttt{state\_\allowbreak mutation} rose from $0/5$ to $1/5$ but \texttt{interval\_\allowbreak boundary} fell from $5/5$ to $4/5$ and \texttt{numeric\_\allowbreak precision} from $1/5$ to $0/5$; and \SO{} reached $65\%$ at round~3 and $60\%$ at round~4. At $p=0.2$ with target \texttt{numeric\_\allowbreak precision}, \SF{} rose to $65\%$ at round~3 (target $1/5 \to 3/5$), \IF{} reached $65\%$ only at round~4 (its second solver step), and \SO{} stayed at $55\%$ overall while its target count moved $1/5 \to 3/5 \to 1/5$. At $p=0.8$, \SF{} rose to $60\%$ at round~3, \IF{} remained at $55\%$, and \SO{} moved $55\% \to 40\% \to 60\%$.
+
+\subsection{Compute and cost accounting}
+Table~\ref{tab:cost} breaks down pilot usage. The pilot made 728 API calls and used $1{,}818{,}366$ tokens. The Target accounted for $1{,}603{,}229$ tokens ($88.2\%$, 628 calls, \textyen4.00) and the Worker for $215{,}137$ tokens ($11.8\%$, 100 calls, \textyen0.45). The pilot session cost \textyen4.4472; adding \textyen0.3597 of prior calibration gives \textyen4.8069, i.e., \textyen4.81 in total.
+
+\begin{table}[t]
+  \centering
+  \caption{Target vs.\ Worker token and cost accounting for the pilot. Costs are estimated from the per-million-token prices in Section~\ref{sec:protocol}.}
+  \label{tab:cost}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Role & Calls & Tokens & Share of tokens & Cost (CNY) \\
+    \midrule
+    Target (task execution) & 628 & 1{,}603{,}229 & 88.2\% & 4.00 \\
+    Worker (harness editing) & 100 & 215{,}137 & 11.8\% & 0.45 \\
+    \midrule
+    Pilot total & 728 & 1{,}818{,}366 & 100.0\% & 4.45 \\
+    Calibration (prior) & -- & -- & -- & 0.36 \\
+    \midrule
+    Grand total & & & & 4.81 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Findings}
+\paragraph{(a) Short-horizon opportunity cost of \IF{}.}
+At every round and in both recurrence regimes, $\Delta(\IF - \SF) \in [-7.5, 0.0]\pp$. The gap is structural in part: an improver step cannot change holdout performance, so \IF{} has only one solver step by round~3, whereas \SF{} has two. In the \texttt{numeric\_\allowbreak precision} run, \IF{} did reach the same $65\%$ as \SF{}, but one round later. Over four rounds, spending the first round on the improver therefore delays solver gains, and the improved improver did not produce a compensating gain within the remaining rounds. We do not interpret this as evidence that improver edits are useless; it shows that their benefit, if any, did not materialize within this horizon.
+
+\paragraph{(b) Non-monotonic drift in \SO{}.}
+Repeated solver-only editing did not improve monotonically. At $p=0.8$, \SO{} fell from $55\%$ to $40\%$ at round~3 and returned to $60\%$ at round~4. In the \texttt{numeric\_\allowbreak precision} run, \SO{} kept an overall $55\%$ while the target mechanism rose from $1/5$ to $3/5$ at round~2 and fell back to $1/5$ at round~3; at round~2, \texttt{parser\_\allowbreak escape} simultaneously fell from $5/5$ to $3/5$. Because solver candidates are accepted on a 4-task development batch, an edit can improve development performance while regressing other mechanisms on the holdout, consistent with selection noise and collateral regressions reported elsewhere \citep{darzi2026winners,li2026errorbook}. The alternating arms, which spend two of four rounds on the improver, did not show drops of this size in this pilot, but with so few runs we cannot attribute this difference to the improver.
+
+\paragraph{(c) Target-dominated compute.}
+The Target used $88.2\%$ of pilot tokens. This matches the cost asymmetry reported by FlashRSI, where target-agent execution accounts for $70.7\%$--$94.8\%$ of tokens across four benchmarks \citep{jin2026flashrsi}. Each solver step evaluates the parent and $K=2$ candidates on the development batch and may trigger a holdout re-evaluation, whereas an improver step evaluates only the parent on the development batch and selects with a short judge call. Allocation order therefore also changes how compute is distributed across rounds.
+
+\section{Limitations and Full-Scale Scaling Plan}
+\label{sec:limitations}
+
+\paragraph{Limitations.}
+The pilot is small: $n=2$ paired seeds at $p=0.2$, $n=1$ at $p=0.8$, and four rounds per arm, with the fourth planned run cut off by the budget cap. With $n=2$, bootstrap intervals are coarse and should not be read as confirmatory. The two alternating arms perform only two solver steps each, so an improver edited in round~1 is used by at most two later solver steps. The improver's action space is limited to rewriting a natural-language rule file of at most 450 words, and improver candidates are selected by a single judge call rather than by execution. Solver edits are accepted on 4-task development batches, which leaves room for selection noise. Finally, results come from one model (\texttt{deepseek-chat}) and one procedural benchmark.
+
+\paragraph{Scaling plan.}
+The next stage will (i) extend the horizon to 8--12 rounds, so that early improver edits can be used by several later solver steps; (ii) run $n \ge 5$ paired seeds per recurrence regime, completing the $p=0.8$ condition first; (iii) strengthen the improver's action space, for example by letting it synthesize executable regression tests or verifiers from recurring development failures, so that improver edits have a concrete effect on later solver-step selection; and (iv) factorize improvement into proposal and selection, logging which stage each edit changes, so that gains can be attributed to better proposals, better selection, or both. The same paired, same-start, frozen-holdout protocol and separate Target/Worker accounting will be kept, and the primary endpoint will be the trajectory of $\Delta(\IF - \SF)$ as a function of cumulative tokens and $p$.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We introduced a scope-isolated dual-module harness and a paired counterfactual protocol for studying allocation order in recursive self-improvement. In a budget-capped pilot starting from a $55.0\%$ baseline, \IF{} never overtook \SF{} within four rounds ($\Delta \in [-7.5, 0.0]\pp$), \SO{} showed non-monotonic regressions down to $40.0\%$, and Target execution consumed $88.2\%$ of tokens. These results indicate a real short-horizon opportunity cost of editing the improver first. Whether this ordering reverses at longer horizons, with more seeds, or with a stronger improver remains an open question that the planned full-scale study is designed to answer.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

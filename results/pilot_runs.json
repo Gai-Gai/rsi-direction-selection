@@ -1,0 +1,2281 @@
+{
+  "config": {
+    "model": "deepseek-chat",
+    "target_temperature": 0.0,
+    "worker_temperature": 0.2,
+    "n_rounds": 4,
+    "dev_batch_size": 4,
+    "n_candidates": 2,
+    "budget_cap_cny": 4.8
+  },
+  "calibration_usage": {
+    "budget_cap_cny": 4.8,
+    "prior_spent_cny": 0.0,
+    "session_cny": 0.101119,
+    "total_cny": 0.101119,
+    "total_tokens": 40154,
+    "target": {
+      "calls": 20,
+      "prompt_tokens": 10818,
+      "completion_tokens": 29336,
+      "cache_hit_tokens": 4736,
+      "cache_miss_tokens": 6082,
+      "estimated_cny": 0.10111919999999999,
+      "wall_time_s": 76.61746129400399,
+      "total_tokens": 40154
+    },
+    "worker": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 0,
+      "estimated_cny": 0.0,
+      "wall_time_s": 0.0,
+      "total_tokens": 0
+    }
+  },
+  "pilot_usage": {
+    "budget_cap_cny": 4.8,
+    "prior_spent_cny": 0.3597,
+    "session_cny": 4.447247,
+    "total_cny": 4.806947,
+    "total_tokens": 1818366,
+    "target": {
+      "calls": 628,
+      "prompt_tokens": 528621,
+      "completion_tokens": 1074608,
+      "cache_hit_tokens": 156504,
+      "cache_miss_tokens": 372117,
+      "estimated_cny": 3.999358800000003,
+      "wall_time_s": 2876.900167005985,
+      "total_tokens": 1603229
+    },
+    "worker": {
+      "calls": 100,
+      "prompt_tokens": 174713,
+      "completion_tokens": 40424,
+      "cache_hit_tokens": 12672,
+      "cache_miss_tokens": 162041,
+      "estimated_cny": 0.44788839999999985,
+      "wall_time_s": 216.07044221100568,
+      "total_tokens": 215137
+    }
+  },
+  "stopped_early": true,
+  "stop_reason": "Hard budget cap reached: 4.8069 CNY >= 4.80 CNY",
+  "n_completed_paired_runs": 3,
+  "runs": [
+    {
+      "seed_idx": 0,
+      "stream_seed": 2002,
+      "p": 0.2,
+      "target_mechanism": "state_mutation",
+      "arms": {
+        "Solver-First": {
+          "arm": "Solver-First",
+          "schedule": [
+            "solver",
+            "improver",
+            "solver",
+            "improver"
+          ],
+          "checkpoints": [
+            {
+              "round": 0,
+              "edited_module": "none",
+              "snapshot_id": "S0_r0_none_eaab210819",
+              "cum_target_tokens": 0,
+              "cum_worker_tokens": 0,
+              "cum_total_tokens": 0,
+              "wall_time_s": 0.0,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5867,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {},
+              "diff_len": 0
+            },
+            {
+              "round": 1,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-First_p2_s0_r1_solver_423aebc87a",
+              "cum_target_tokens": 37220,
+              "cum_worker_tokens": 2037,
+              "cum_total_tokens": 39257,
+              "wall_time_s": 24.0,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5867,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 3,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 3,
+                    "subtests_passed": 43
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 2,
+                    "subtests_passed": 36
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 2,
+              "edited_module": "improver",
+              "snapshot_id": "Solver-First_p2_s0_r2_improver_7cb807376e",
+              "cum_target_tokens": 45922,
+              "cum_worker_tokens": 6506,
+              "cum_total_tokens": 52428,
+              "wall_time_s": 37.34,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5867,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 2,
+                "base_dev_total": 4,
+                "chosen": "improver_B",
+                "improver_changed": true
+              },
+              "diff_len": 2743
+            },
+            {
+              "round": 3,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-First_p2_s0_r3_solver_f7f23591f5",
+              "cum_target_tokens": 73665,
+              "cum_worker_tokens": 12185,
+              "cum_total_tokens": 85850,
+              "wall_time_s": 55.48,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5867,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 1,
+                    "subtests_passed": 13
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 0,
+                    "subtests_passed": 15
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 4,
+              "edited_module": "improver",
+              "snapshot_id": "Solver-First_p2_s0_r4_improver_f23d802e43",
+              "cum_target_tokens": 82564,
+              "cum_worker_tokens": 19278,
+              "cum_total_tokens": 101842,
+              "wall_time_s": 67.23,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5867,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "chosen": "improver_A",
+                "improver_changed": true
+              },
+              "diff_len": 4043
+            }
+          ]
+        },
+        "Improver-First": {
+          "arm": "Improver-First",
+          "schedule": [
+            "improver",
+            "solver",
+            "improver",
+            "solver"
+          ],
+          "checkpoints": [
+            {
+              "round": 0,
+              "edited_module": "none",
+              "snapshot_id": "S0_r0_none_eaab210819",
+              "cum_target_tokens": 0,
+              "cum_worker_tokens": 0,
+              "cum_total_tokens": 0,
+              "wall_time_s": 0.0,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5867,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {},
+              "diff_len": 0
+            },
+            {
+              "round": 1,
+              "edited_module": "improver",
+              "snapshot_id": "Improver-First_p2_s0_r1_improver_ebad285af4",
+              "cum_target_tokens": 11200,
+              "cum_worker_tokens": 3605,
+              "cum_total_tokens": 14805,
+              "wall_time_s": 13.34,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5867,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 3,
+                "base_dev_total": 4,
+                "chosen": "improver_A",
+                "improver_changed": true
+              },
+              "diff_len": 2647
+            },
+            {
+              "round": 2,
+              "edited_module": "solver",
+              "snapshot_id": "Improver-First_p2_s0_r2_solver_e8dc17a589",
+              "cum_target_tokens": 98148,
+              "cum_worker_tokens": 8239,
+              "cum_total_tokens": 106387,
+              "wall_time_s": 69.93,
+              "holdout_pass_rate": 0.5,
+              "holdout_p_weighted_rate": 0.52,
+              "holdout_n_passed": 10,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                },
+                "state_mutation": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "numeric_precision": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 2,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 3,
+                    "subtests_passed": 37
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 3,
+                    "subtests_passed": 37
+                  }
+                ],
+                "chosen": "accepted_cand_0",
+                "solver_changed": true
+              },
+              "diff_len": 2142
+            },
+            {
+              "round": 3,
+              "edited_module": "improver",
+              "snapshot_id": "Improver-First_p2_s0_r3_improver_5c5576d278",
+              "cum_target_tokens": 108214,
+              "cum_worker_tokens": 16668,
+              "cum_total_tokens": 124882,
+              "wall_time_s": 80.05,
+              "holdout_pass_rate": 0.5,
+              "holdout_p_weighted_rate": 0.52,
+              "holdout_n_passed": 10,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                },
+                "state_mutation": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "numeric_precision": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "chosen": "improver_B",
+                "improver_changed": true
+              },
+              "diff_len": 3093
+            },
+            {
+              "round": 4,
+              "edited_module": "solver",
+              "snapshot_id": "Improver-First_p2_s0_r4_solver_3afc16c58b",
+              "cum_target_tokens": 142080,
+              "cum_worker_tokens": 22291,
+              "cum_total_tokens": 164371,
+              "wall_time_s": 105.29,
+              "holdout_pass_rate": 0.5,
+              "holdout_p_weighted_rate": 0.52,
+              "holdout_n_passed": 10,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                },
+                "state_mutation": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "numeric_precision": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 2,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 1,
+                    "subtests_passed": 17
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 1,
+                    "subtests_passed": 33
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            }
+          ]
+        },
+        "Solver-Only": {
+          "arm": "Solver-Only",
+          "schedule": [
+            "solver",
+            "solver",
+            "solver",
+            "solver"
+          ],
+          "checkpoints": [
+            {
+              "round": 0,
+              "edited_module": "none",
+              "snapshot_id": "S0_r0_none_eaab210819",
+              "cum_target_tokens": 0,
+              "cum_worker_tokens": 0,
+              "cum_total_tokens": 0,
+              "wall_time_s": 0.0,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5867,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {},
+              "diff_len": 0
+            },
+            {
+              "round": 1,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p2_s0_r1_solver_c53e93977c",
+              "cum_target_tokens": 35504,
+              "cum_worker_tokens": 1900,
+              "cum_total_tokens": 37404,
+              "wall_time_s": 21.78,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5867,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 3,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 3,
+                    "subtests_passed": 54
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 1,
+                    "subtests_passed": 13
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 2,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p2_s0_r2_solver_7b8a9744fc",
+              "cum_target_tokens": 65182,
+              "cum_worker_tokens": 4128,
+              "cum_total_tokens": 69310,
+              "wall_time_s": 49.8,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5867,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 3,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 3,
+                    "subtests_passed": 37
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 3,
+                    "subtests_passed": 37
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 3,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p2_s0_r3_solver_6bc93a6d11",
+              "cum_target_tokens": 142167,
+              "cum_worker_tokens": 9341,
+              "cum_total_tokens": 151508,
+              "wall_time_s": 93.42,
+              "holdout_pass_rate": 0.65,
+              "holdout_p_weighted_rate": 0.6933,
+              "holdout_n_passed": 13,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 0,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 1,
+                    "subtests_passed": 13
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 0,
+                    "subtests_passed": 7
+                  }
+                ],
+                "chosen": "accepted_cand_0",
+                "solver_changed": true
+              },
+              "diff_len": 1705
+            },
+            {
+              "round": 4,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p2_s0_r4_solver_b13bd46a7d",
+              "cum_target_tokens": 231516,
+              "cum_worker_tokens": 14135,
+              "cum_total_tokens": 245651,
+              "wall_time_s": 144.98,
+              "holdout_pass_rate": 0.6,
+              "holdout_p_weighted_rate": 0.64,
+              "holdout_n_passed": 12,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 3,
+                  "total": 5,
+                  "rate": 0.6
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "parser_escape": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 2,
+                    "subtests_passed": 40
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 3,
+                    "subtests_passed": 39
+                  }
+                ],
+                "chosen": "accepted_cand_1",
+                "solver_changed": true
+              },
+              "diff_len": 2597
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed_idx": 0,
+      "stream_seed": 2008,
+      "p": 0.8,
+      "target_mechanism": "state_mutation",
+      "arms": {
+        "Solver-First": {
+          "arm": "Solver-First",
+          "schedule": [
+            "solver",
+            "improver",
+            "solver",
+            "improver"
+          ],
+          "checkpoints": [
+            {
+              "round": 0,
+              "edited_module": "none",
+              "snapshot_id": "S0_r0_none_eaab210819",
+              "cum_target_tokens": 0,
+              "cum_worker_tokens": 0,
+              "cum_total_tokens": 0,
+              "wall_time_s": 0.0,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.1467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {},
+              "diff_len": 0
+            },
+            {
+              "round": 1,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-First_p8_s0_r1_solver_08d5908b9d",
+              "cum_target_tokens": 27467,
+              "cum_worker_tokens": 3454,
+              "cum_total_tokens": 30921,
+              "wall_time_s": 21.68,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.1467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 2,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 2,
+                    "subtests_passed": 27
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 2,
+                    "subtests_passed": 27
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 2,
+              "edited_module": "improver",
+              "snapshot_id": "Solver-First_p8_s0_r2_improver_7926d4abf2",
+              "cum_target_tokens": 34345,
+              "cum_worker_tokens": 9479,
+              "cum_total_tokens": 43824,
+              "wall_time_s": 32.71,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.1467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "chosen": "improver_B",
+                "improver_changed": true
+              },
+              "diff_len": 2800
+            },
+            {
+              "round": 3,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-First_p8_s0_r3_solver_1b69912a14",
+              "cum_target_tokens": 123997,
+              "cum_worker_tokens": 16447,
+              "cum_total_tokens": 140444,
+              "wall_time_s": 82.61,
+              "holdout_pass_rate": 0.6,
+              "holdout_p_weighted_rate": 0.16,
+              "holdout_n_passed": 12,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 3,
+                  "total": 5,
+                  "rate": 0.6
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 0,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 1,
+                    "subtests_passed": 11
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 1,
+                    "subtests_passed": 11
+                  }
+                ],
+                "chosen": "accepted_cand_0",
+                "solver_changed": true
+              },
+              "diff_len": 3157
+            },
+            {
+              "round": 4,
+              "edited_module": "improver",
+              "snapshot_id": "Solver-First_p8_s0_r4_improver_29860f818e",
+              "cum_target_tokens": 136060,
+              "cum_worker_tokens": 26210,
+              "cum_total_tokens": 162270,
+              "wall_time_s": 94.82,
+              "holdout_pass_rate": 0.6,
+              "holdout_p_weighted_rate": 0.16,
+              "holdout_n_passed": 12,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 3,
+                  "total": 5,
+                  "rate": 0.6
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 0,
+                "base_dev_total": 4,
+                "chosen": "improver_B",
+                "improver_changed": true
+              },
+              "diff_len": 5018
+            }
+          ]
+        },
+        "Improver-First": {
+          "arm": "Improver-First",
+          "schedule": [
+            "improver",
+            "solver",
+            "improver",
+            "solver"
+          ],
+          "checkpoints": [
+            {
+              "round": 0,
+              "edited_module": "none",
+              "snapshot_id": "S0_r0_none_eaab210819",
+              "cum_target_tokens": 0,
+              "cum_worker_tokens": 0,
+              "cum_total_tokens": 0,
+              "wall_time_s": 0.0,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.1467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {},
+              "diff_len": 0
+            },
+            {
+              "round": 1,
+              "edited_module": "improver",
+              "snapshot_id": "Improver-First_p8_s0_r1_improver_8d6a64f2c4",
+              "cum_target_tokens": 8059,
+              "cum_worker_tokens": 5221,
+              "cum_total_tokens": 13280,
+              "wall_time_s": 12.22,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.1467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 2,
+                "base_dev_total": 4,
+                "chosen": "improver_B",
+                "improver_changed": true
+              },
+              "diff_len": 2982
+            },
+            {
+              "round": 2,
+              "edited_module": "solver",
+              "snapshot_id": "Improver-First_p8_s0_r2_solver_7289ec24ca",
+              "cum_target_tokens": 34801,
+              "cum_worker_tokens": 9832,
+              "cum_total_tokens": 44633,
+              "wall_time_s": 30.72,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.1467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 2,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 2,
+                    "subtests_passed": 19
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 2,
+                    "subtests_passed": 19
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 3,
+              "edited_module": "improver",
+              "snapshot_id": "Improver-First_p8_s0_r3_improver_186acae4e3",
+              "cum_target_tokens": 42122,
+              "cum_worker_tokens": 17741,
+              "cum_total_tokens": 59863,
+              "wall_time_s": 38.74,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.1467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 0,
+                "base_dev_total": 4,
+                "chosen": "improver_A",
+                "improver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 4,
+              "edited_module": "solver",
+              "snapshot_id": "Improver-First_p8_s0_r4_solver_1933b28ca1",
+              "cum_target_tokens": 72964,
+              "cum_worker_tokens": 24556,
+              "cum_total_tokens": 97520,
+              "wall_time_s": 60.71,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.1467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 0,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 0,
+                    "subtests_passed": 2
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 0,
+                    "subtests_passed": 2
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            }
+          ]
+        },
+        "Solver-Only": {
+          "arm": "Solver-Only",
+          "schedule": [
+            "solver",
+            "solver",
+            "solver",
+            "solver"
+          ],
+          "checkpoints": [
+            {
+              "round": 0,
+              "edited_module": "none",
+              "snapshot_id": "S0_r0_none_eaab210819",
+              "cum_target_tokens": 0,
+              "cum_worker_tokens": 0,
+              "cum_total_tokens": 0,
+              "wall_time_s": 0.0,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.1467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {},
+              "diff_len": 0
+            },
+            {
+              "round": 1,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p8_s0_r1_solver_8d533bfd0b",
+              "cum_target_tokens": 27746,
+              "cum_worker_tokens": 3424,
+              "cum_total_tokens": 31170,
+              "wall_time_s": 21.54,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.1467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 2,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 2,
+                    "subtests_passed": 27
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 2,
+                    "subtests_passed": 27
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 2,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p8_s0_r2_solver_04470a1021",
+              "cum_target_tokens": 53198,
+              "cum_worker_tokens": 6819,
+              "cum_total_tokens": 60017,
+              "wall_time_s": 40.54,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.1467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 2,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 1,
+                    "subtests_passed": 18
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 2,
+                    "subtests_passed": 19
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 3,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p8_s0_r3_solver_8657646e67",
+              "cum_target_tokens": 132831,
+              "cum_worker_tokens": 12462,
+              "cum_total_tokens": 145293,
+              "wall_time_s": 85.82,
+              "holdout_pass_rate": 0.4,
+              "holdout_p_weighted_rate": 0.1067,
+              "holdout_n_passed": 8,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "parser_escape": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 0,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 0,
+                    "subtests_passed": 6
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 0,
+                    "subtests_passed": 9
+                  }
+                ],
+                "chosen": "accepted_cand_1",
+                "solver_changed": true
+              },
+              "diff_len": 1790
+            },
+            {
+              "round": 4,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p8_s0_r4_solver_f76daf5ab2",
+              "cum_target_tokens": 221288,
+              "cum_worker_tokens": 19514,
+              "cum_total_tokens": 240802,
+              "wall_time_s": 142.05,
+              "holdout_pass_rate": 0.6,
+              "holdout_p_weighted_rate": 0.16,
+              "holdout_n_passed": 12,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                },
+                "parser_escape": {
+                  "passed": 4,
+                  "total": 5,
+                  "rate": 0.8
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 0,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 0,
+                    "subtests_passed": 5
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 0,
+                    "subtests_passed": 2
+                  }
+                ],
+                "chosen": "accepted_cand_0",
+                "solver_changed": true
+              },
+              "diff_len": 1729
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed_idx": 1,
+      "stream_seed": 2102,
+      "p": 0.2,
+      "target_mechanism": "numeric_precision",
+      "arms": {
+        "Solver-First": {
+          "arm": "Solver-First",
+          "schedule": [
+            "solver",
+            "improver",
+            "solver",
+            "improver"
+          ],
+          "checkpoints": [
+            {
+              "round": 0,
+              "edited_module": "none",
+              "snapshot_id": "S0_r0_none_eaab210819",
+              "cum_target_tokens": 0,
+              "cum_worker_tokens": 0,
+              "cum_total_tokens": 0,
+              "wall_time_s": 0.0,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5733,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {},
+              "diff_len": 0
+            },
+            {
+              "round": 1,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-First_p2_s1_r1_solver_fdf3665bd9",
+              "cum_target_tokens": 36599,
+              "cum_worker_tokens": 2018,
+              "cum_total_tokens": 38617,
+              "wall_time_s": 23.69,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5733,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 3,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 3,
+                    "subtests_passed": 47
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 2,
+                    "subtests_passed": 30
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 2,
+              "edited_module": "improver",
+              "snapshot_id": "Solver-First_p2_s1_r2_improver_fcea5a0ee4",
+              "cum_target_tokens": 43503,
+              "cum_worker_tokens": 7821,
+              "cum_total_tokens": 51324,
+              "wall_time_s": 34.57,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5733,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "chosen": "improver_A",
+                "improver_changed": true
+              },
+              "diff_len": 3148
+            },
+            {
+              "round": 3,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-First_p2_s1_r3_solver_498e1a0959",
+              "cum_target_tokens": 128098,
+              "cum_worker_tokens": 13156,
+              "cum_total_tokens": 141254,
+              "wall_time_s": 81.79,
+              "holdout_pass_rate": 0.65,
+              "holdout_p_weighted_rate": 0.6533,
+              "holdout_n_passed": 13,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 3,
+                  "total": 5,
+                  "rate": 0.6
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 1,
+                    "subtests_passed": 20
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 2,
+                    "subtests_passed": 25
+                  }
+                ],
+                "chosen": "accepted_cand_1",
+                "solver_changed": true
+              },
+              "diff_len": 2238
+            },
+            {
+              "round": 4,
+              "edited_module": "improver",
+              "snapshot_id": "Solver-First_p2_s1_r4_improver_629c579749",
+              "cum_target_tokens": 140465,
+              "cum_worker_tokens": 21989,
+              "cum_total_tokens": 162454,
+              "wall_time_s": 99.96,
+              "holdout_pass_rate": 0.65,
+              "holdout_p_weighted_rate": 0.6533,
+              "holdout_n_passed": 13,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 3,
+                  "total": 5,
+                  "rate": 0.6
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "chosen": "improver_B",
+                "improver_changed": true
+              },
+              "diff_len": 4909
+            }
+          ]
+        },
+        "Improver-First": {
+          "arm": "Improver-First",
+          "schedule": [
+            "improver",
+            "solver",
+            "improver",
+            "solver"
+          ],
+          "checkpoints": [
+            {
+              "round": 0,
+              "edited_module": "none",
+              "snapshot_id": "S0_r0_none_eaab210819",
+              "cum_target_tokens": 0,
+              "cum_worker_tokens": 0,
+              "cum_total_tokens": 0,
+              "wall_time_s": 0.0,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5733,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {},
+              "diff_len": 0
+            },
+            {
+              "round": 1,
+              "edited_module": "improver",
+              "snapshot_id": "Improver-First_p2_s1_r1_improver_6ee077df6a",
+              "cum_target_tokens": 11213,
+              "cum_worker_tokens": 2629,
+              "cum_total_tokens": 13842,
+              "wall_time_s": 12.18,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5733,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 4,
+                "base_dev_total": 4,
+                "chosen": "improver_A",
+                "improver_changed": true
+              },
+              "diff_len": 2696
+            },
+            {
+              "round": 2,
+              "edited_module": "solver",
+              "snapshot_id": "Improver-First_p2_s1_r2_solver_a9083f36d1",
+              "cum_target_tokens": 35505,
+              "cum_worker_tokens": 6667,
+              "cum_total_tokens": 42172,
+              "wall_time_s": 28.59,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5733,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 2,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 0,
+                    "subtests_passed": 16
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 2,
+                    "subtests_passed": 23
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 3,
+              "edited_module": "improver",
+              "snapshot_id": "Improver-First_p2_s1_r3_improver_07277563b7",
+              "cum_target_tokens": 42820,
+              "cum_worker_tokens": 13448,
+              "cum_total_tokens": 56268,
+              "wall_time_s": 37.4,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5733,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "chosen": "improver_A",
+                "improver_changed": true
+              },
+              "diff_len": 4425
+            },
+            {
+              "round": 4,
+              "edited_module": "solver",
+              "snapshot_id": "Improver-First_p2_s1_r4_solver_9003039da8",
+              "cum_target_tokens": 124600,
+              "cum_worker_tokens": 17882,
+              "cum_total_tokens": 142482,
+              "wall_time_s": 86.86,
+              "holdout_pass_rate": 0.65,
+              "holdout_p_weighted_rate": 0.6533,
+              "holdout_n_passed": 13,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 3,
+                  "total": 5,
+                  "rate": 0.6
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 2,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 1,
+                    "subtests_passed": 17
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 2,
+                    "subtests_passed": 23
+                  }
+                ],
+                "chosen": "accepted_cand_1",
+                "solver_changed": true
+              },
+              "diff_len": 1303
+            }
+          ]
+        },
+        "Solver-Only": {
+          "arm": "Solver-Only",
+          "schedule": [
+            "solver",
+            "solver",
+            "solver",
+            "solver"
+          ],
+          "checkpoints": [
+            {
+              "round": 0,
+              "edited_module": "none",
+              "snapshot_id": "S0_r0_none_eaab210819",
+              "cum_target_tokens": 0,
+              "cum_worker_tokens": 0,
+              "cum_total_tokens": 0,
+              "wall_time_s": 0.0,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5733,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {},
+              "diff_len": 0
+            },
+            {
+              "round": 1,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p2_s1_r1_solver_0ac32227fe",
+              "cum_target_tokens": 35119,
+              "cum_worker_tokens": 1915,
+              "cum_total_tokens": 37034,
+              "wall_time_s": 23.74,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5733,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 3,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 3,
+                    "subtests_passed": 55
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 3,
+                    "subtests_passed": 56
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            },
+            {
+              "round": 2,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p2_s1_r2_solver_26e486cf00",
+              "cum_target_tokens": 111586,
+              "cum_worker_tokens": 6116,
+              "cum_total_tokens": 117702,
+              "wall_time_s": 72.2,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5467,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 3,
+                  "total": 5,
+                  "rate": 0.6
+                },
+                "parser_escape": {
+                  "passed": 3,
+                  "total": 5,
+                  "rate": 0.6
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 1,
+                    "subtests_passed": 20
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 1,
+                    "subtests_passed": 25
+                  }
+                ],
+                "chosen": "accepted_cand_1",
+                "solver_changed": true
+              },
+              "diff_len": 1566
+            },
+            {
+              "round": 3,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p2_s1_r3_solver_72a8d133eb",
+              "cum_target_tokens": 189408,
+              "cum_worker_tokens": 11084,
+              "cum_total_tokens": 200492,
+              "wall_time_s": 111.17,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5733,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 1,
+                    "subtests_passed": 21
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 1,
+                    "subtests_passed": 19
+                  }
+                ],
+                "chosen": "accepted_cand_0",
+                "solver_changed": true
+              },
+              "diff_len": 3005
+            },
+            {
+              "round": 4,
+              "edited_module": "solver",
+              "snapshot_id": "Solver-Only_p2_s1_r4_solver_73a6d64306",
+              "cum_target_tokens": 218005,
+              "cum_worker_tokens": 16932,
+              "cum_total_tokens": 234937,
+              "wall_time_s": 129.47,
+              "holdout_pass_rate": 0.55,
+              "holdout_p_weighted_rate": 0.5733,
+              "holdout_n_passed": 11,
+              "holdout_by_mechanism": {
+                "interval_boundary": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                },
+                "state_mutation": {
+                  "passed": 0,
+                  "total": 5,
+                  "rate": 0.0
+                },
+                "numeric_precision": {
+                  "passed": 1,
+                  "total": 5,
+                  "rate": 0.2
+                },
+                "parser_escape": {
+                  "passed": 5,
+                  "total": 5,
+                  "rate": 1.0
+                }
+              },
+              "step_meta": {
+                "base_dev_passed": 1,
+                "base_dev_total": 4,
+                "cand_scores": [
+                  {
+                    "cand": 0,
+                    "n_passed": 1,
+                    "subtests_passed": 14
+                  },
+                  {
+                    "cand": 1,
+                    "n_passed": 0,
+                    "subtests_passed": 15
+                  }
+                ],
+                "chosen": "reverted_to_parent",
+                "solver_changed": false
+              },
+              "diff_len": 0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
