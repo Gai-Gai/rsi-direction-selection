@@ -1,0 +1,242 @@
+{
+  "snapshot_id": "S0_r0_none_95e9e8d3b9",
+  "model": "deepseek-chat",
+  "temperature": 0.0,
+  "wall_time_s": 11.52,
+  "holdout": {
+    "pass_rate": 1.0,
+    "n_passed": 20,
+    "n_total": 20,
+    "by_mechanism": {
+      "interval_boundary": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "state_mutation": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "numeric_precision": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "parser_escape": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0
+      }
+    },
+    "records": [
+      {
+        "task_id": "holdout_inte_0",
+        "mechanism": "interval_boundary",
+        "passed": true,
+        "n_passed": 11,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_inte_1",
+        "mechanism": "interval_boundary",
+        "passed": true,
+        "n_passed": 11,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_inte_2",
+        "mechanism": "interval_boundary",
+        "passed": true,
+        "n_passed": 11,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_inte_3",
+        "mechanism": "interval_boundary",
+        "passed": true,
+        "n_passed": 11,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_inte_4",
+        "mechanism": "interval_boundary",
+        "passed": true,
+        "n_passed": 11,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_stat_0",
+        "mechanism": "state_mutation",
+        "passed": true,
+        "n_passed": 6,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_stat_1",
+        "mechanism": "state_mutation",
+        "passed": true,
+        "n_passed": 6,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_stat_2",
+        "mechanism": "state_mutation",
+        "passed": true,
+        "n_passed": 6,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_stat_3",
+        "mechanism": "state_mutation",
+        "passed": true,
+        "n_passed": 6,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_stat_4",
+        "mechanism": "state_mutation",
+        "passed": true,
+        "n_passed": 6,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_nume_0",
+        "mechanism": "numeric_precision",
+        "passed": true,
+        "n_passed": 12,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_nume_1",
+        "mechanism": "numeric_precision",
+        "passed": true,
+        "n_passed": 12,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_nume_2",
+        "mechanism": "numeric_precision",
+        "passed": true,
+        "n_passed": 12,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_nume_3",
+        "mechanism": "numeric_precision",
+        "passed": true,
+        "n_passed": 12,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_nume_4",
+        "mechanism": "numeric_precision",
+        "passed": true,
+        "n_passed": 12,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_pars_0",
+        "mechanism": "parser_escape",
+        "passed": true,
+        "n_passed": 11,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_pars_1",
+        "mechanism": "parser_escape",
+        "passed": true,
+        "n_passed": 11,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_pars_2",
+        "mechanism": "parser_escape",
+        "passed": true,
+        "n_passed": 11,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_pars_3",
+        "mechanism": "parser_escape",
+        "passed": true,
+        "n_passed": 11,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      },
+      {
+        "task_id": "holdout_pars_4",
+        "mechanism": "parser_escape",
+        "passed": true,
+        "n_passed": 11,
+        "n_failed": 0,
+        "timed_out": false,
+        "error_summary": "ALL_PASSED"
+      }
+    ]
+  },
+  "usage": {
+    "budget_cap_cny": 4.8,
+    "prior_spent_cny": 0.0,
+    "session_cny": 0.059144,
+    "total_cny": 0.059144,
+    "total_tokens": 24124,
+    "target": {
+      "calls": 20,
+      "prompt_tokens": 11385,
+      "completion_tokens": 12739,
+      "cache_hit_tokens": 1024,
+      "cache_miss_tokens": 10361,
+      "estimated_cny": 0.0591438,
+      "wall_time_s": 39.61527155599833,
+      "total_tokens": 24124
+    },
+    "worker": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 0,
+      "estimated_cny": 0.0,
+      "wall_time_s": 0.0,
+      "total_tokens": 0
+    }
+  }
+}
